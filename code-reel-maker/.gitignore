@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets and local settings
+.env
+.env.*
+*.pem
+*.key
+
+# Videos, sound and publishing text stay on the PC
+*.mp4
+*.wav
+*_check.jpg
+*_cover.jpg
+*_caption.txt
+SKILL.md
+requirements.txt
+out/

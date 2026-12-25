@@ -1,0 +1,13 @@
+{
+  "name": "christmas-tree",
+  "filename": "christmas.py",
+  "hook": "I asked Python\nfor a Christmas tree",
+  "reveal_text": "made with 24 lines of Python",
+  "bug": {
+    "broken": "cookies = 0",
+    "fixed": "cookies = 99"
+  },
+  "music": "jingle_bells",
+  "type_seconds": 9,
+  "hold_seconds": 6
+}
