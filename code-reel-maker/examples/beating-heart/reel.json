@@ -2,7 +2,5 @@
   "name": "beating-heart",
   "filename": "heart.py",
   "hook": "POV: a programmer\nsays I love you",
-  "music": "chill",
-  "type_seconds": 8,
-  "hold_seconds": 5
+  "music": "chill"
 }

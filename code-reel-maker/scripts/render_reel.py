@@ -449,14 +449,14 @@ def main():
         lead = first[row_][:col_].strip() == "" and ch == " "
         t += 0 if lead else r.uniform(.6, 1.5)
         events.append((t, row_, col_, ch, cols1[i])); col_ += 1
-    T0, scale = .7, cfg.get("type_seconds", 9) / t
+    T0, scale = .4, cfg.get("type_seconds", 5) / t
     events = [(T0 + a * scale, *b) for a, *b in events]
     keys = [ev[0] for ev in events if ev[3] != " "]
     t_typed = events[-1][0]
     taps, t_err, t_fix, fix_ev, quiet = [t_typed + .5], None, None, [], [(0, t_typed + .5)]
     t_go = t_typed + .75
     if err:
-        t_err = t_go + .15; t_fix = t_err + cfg.get("error_seconds", 2.6)
+        t_err = t_go + .15; t_fix = t_err + cfg.get("error_seconds", 2)
         old, new = first[row], lines[row]
         same = 0
         while same < min(len(old), len(new)) and old[same] == new[same]: same += 1
@@ -475,7 +475,7 @@ def main():
             i += 1
         i += 1
     rv = Reveal(st, src_chars, cfg.get("reveal_text", f"{len(lines)} lines of Python"), tf)
-    total = t_go + rv.settled + cfg.get("hold_seconds", 6)
+    total = t_go + rv.settled + cfg.get("hold_seconds", 8)
 
     layer = ed.base.copy(); ld = ImageDraw.Draw(layer)
     done, fixed_at, cursor = 0, -1, (0, 0)
@@ -533,9 +533,9 @@ def main():
         return np.roll(a, shake, 1) if shake else a
 
     nf = int(total * FPS)
-    print(f"{name}: {total:.1f}s, {len(ops_at(st, 0))} particles, error={err}")
+    print(f"{name}: {total:.1f}s (coding {t_go:.1f}s, animation {total - t_go:.1f}s), {len(ops_at(st, 0))} particles, error={err}")
     if o.stills:
-        marks = [T0 + 2, t_typed + .5] + ([t_err + .9, taps[-1]] if err else []) + \
+        marks = [T0 + 1.5, t_typed + .5] + ([t_err + .9, taps[-1]] if err else []) + \
                 [t_go + v for v in (.6, 1.6, 2.8)] + [total - 1]
         cells, m = [], 0
         for i in range(nf):

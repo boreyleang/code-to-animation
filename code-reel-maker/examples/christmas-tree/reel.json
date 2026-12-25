@@ -7,7 +7,5 @@
     "broken": "cookies = 0",
     "fixed": "cookies = 99"
   },
-  "music": "jingle_bells",
-  "type_seconds": 9,
-  "hold_seconds": 6
+  "music": "jingle_bells"
 }

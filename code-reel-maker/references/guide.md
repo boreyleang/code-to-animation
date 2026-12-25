@@ -30,7 +30,7 @@ Tips: 800 to 1600 points fills a shape and still renders in seconds. The angle s
 | `reveal_text` | small line above the animation, `""` for none | "N lines of Python" |
 | `bug` | `{"broken": "...", "fixed": "..."}`; `fixed` is a line in code.py, `broken` must crash | none |
 | `music` | `jingle_bells`, `chill`, `none`, or an audio file in the reel folder | `chill` |
-| `type_seconds` / `error_seconds` / `hold_seconds` | typing, error on screen, finished animation | 9 / 2.6 / 6 |
+| `type_seconds` / `error_seconds` / `hold_seconds` | typing, error on screen, finished animation | 5 / 2 / 8 |
 | `text_font` | a .ttf in the reel folder for hook and message; needed for Khmer or other non-Latin text | Poppins |
 
 The bottom fifth of the picture stays empty because phone video apps put their own text there.
